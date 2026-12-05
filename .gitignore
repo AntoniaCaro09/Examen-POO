@@ -1,0 +1,13 @@
+# Compilados y dependencias Maven
+target/
+*.class
+*.jar
+
+# Configuraciones locales del editor (Codespaces / VS Code / IntelliJ)
+.idea/
+*.iml
+.vscode/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
