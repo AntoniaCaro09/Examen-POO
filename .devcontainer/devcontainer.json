@@ -1,0 +1,24 @@
+{
+  "name": "AudioNorte Java 21 + JavaFX + MySQL",
+  "image": "mcr.microsoft.com/devcontainers/java:21",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [6080, 3306],
+  "portsAttributes": {
+    "6080": {
+      "label": "Pantalla JavaFX",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y default-mysql-server zip && sudo service mysql start && sudo mysql -e \"CREATE USER IF NOT EXISTS 'audionorte'@'localhost' IDENTIFIED BY 'audionorte'; GRANT ALL PRIVILEGES ON *.* TO 'audionorte'@'localhost'; FLUSH PRIVILEGES;\"",
+  "postStartCommand": "sudo service mysql start",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "cweijan.vscode-mysql-client2"
+      ]
+    }
+  }
+}
