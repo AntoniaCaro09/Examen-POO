@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="540.0" spacing="12.0" styleClass="root-pane"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.audionorte.controller.FormOrdenController">
+
+    <padding>
+        <Insets bottom="18.0" left="22.0" right="22.0" top="18.0" />
+    </padding>
+
+    <Label fx:id="lblTituloFormulario" styleClass="titulo-principal" text="Nueva Orden de Producción" />
+
+    <!-- Datos generales de la solicitud -->
+    <VBox spacing="8.0" styleClass="panel-seccion">
+        <Label styleClass="subtitulo" text="Datos de la Solicitud" />
+        <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="150.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+
+            <Label text="Código (AUD-0001):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="txtCodigo" promptText="Ej: AUD-0003" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+            <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="txtDescripcion" promptText="Detalle del trabajo de audio" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+            <Label text="Sesiones (1 - 100):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="txtSesiones" promptText="Ej: 2" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+            <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <ComboBox fx:id="cmbEstado" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+            <Label text="Tipo de Orden:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <ComboBox fx:id="cmbTipo" maxWidth="1.7976931348623157E308" onAction="#onTipoCambiado"
+                      GridPane.columnIndex="1" GridPane.rowIndex="4" />
+        </GridPane>
+    </VBox>
+
+    <!-- Selección o registro de artista -->
+    <VBox spacing="8.0" styleClass="panel-seccion">
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <Label styleClass="subtitulo" text="Artista Asociado" />
+            <CheckBox fx:id="chkNuevoArtista" onAction="#onAlternarNuevoArtista" text="Registrar nuevo artista" />
+        </HBox>
+
+        <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="150.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+
+            <Label text="Artista existente:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <ComboBox fx:id="cmbArtista" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+            <Label text="Código (ENT-0001):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="txtCodigoArtista" promptText="Ej: ENT-0003" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+            <Label text="Nombre artista:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="txtNombreArtista" promptText="Nombre ficticio" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+            <Label text="Correo artista:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextField fx:id="txtCorreoArtista" promptText="correo@ejemplo.cl" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+        </GridPane>
+    </VBox>
+
+    <!-- Campos propios según el tipo elegido -->
+    <HBox spacing="12.0">
+        <VBox fx:id="panelGrabacion" spacing="8.0" styleClass="panel-seccion" HBox.hgrow="ALWAYS">
+            <Label styleClass="subtitulo" text="Datos de Grabación" />
+            <Label text="Pistas (1 - 500):" />
+            <TextField fx:id="txtPistas" promptText="Ej: 12" />
+            <Label text="Formato:" />
+            <ComboBox fx:id="cmbFormato" maxWidth="1.7976931348623157E308" />
+        </VBox>
+
+        <VBox fx:id="panelMezcla" spacing="8.0" styleClass="panel-seccion" HBox.hgrow="ALWAYS">
+            <Label styleClass="subtitulo" text="Datos de Mezcla" />
+            <Label text="Género:" />
+            <ComboBox fx:id="cmbGenero" maxWidth="1.7976931348623157E308" />
+            <Label text="Entrega:" />
+            <ComboBox fx:id="cmbEntrega" maxWidth="1.7976931348623157E308" />
+        </VBox>
+    </HBox>
+
+    <!-- Mensaje de validación -->
+    <Label fx:id="lblMensajeError" styleClass="label-error" wrapText="true" />
+
+    <!-- Botones de acción -->
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button onAction="#onCancelar" text="Cancelar" />
+        <Button onAction="#onGuardar" styleClass="btn-primario" text="Guardar Orden" />
+    </HBox>
+
+</VBox>
