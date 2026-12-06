@@ -20,6 +20,10 @@ public abstract class OrdenAudio implements Resumible {
     }
 
     public abstract int calcularValor();
+    // Permite que PropertyValueFactory obtenga el cálculo polimórfico en la tabla
+    public int getValor() {
+        return calcularValor();
+    }
 
     public abstract String getTipo();
 
