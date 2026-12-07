@@ -1,0 +1,73 @@
+/* Estilos generales de la ventana */
+.root-pane {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background-color: #f8f6f2;
+}
+
+/* Encabezados */
+.titulo-principal {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #c74300;
+}
+
+.subtitulo {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #c88a04;
+}
+
+/* Botones secundarios */
+.button {
+    -fx-background-color: #f3ece0;
+    -fx-text-fill: #2b2118;
+    -fx-border-color: #c88a04;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 6 14 6 14;
+}
+
+/* Botón guardar y nueva orden */
+.btn-primario {
+    -fx-background-color: #f57600;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #c74300;
+    -fx-font-weight: bold;
+}
+
+/* Botón eliminar */
+.btn-peligro {
+    -fx-background-color: #fa2b00;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #c74300;
+    -fx-font-weight: bold;
+}
+
+/* Contenedores del formulario */
+.panel-seccion {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #ffb000;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10 12 10 12;
+}
+
+/* Barra inferior de totales */
+.barra-totales {
+    -fx-background-color: #fff4db;
+    -fx-border-color: #ffb000;
+    -fx-border-width: 1 0 0 0;
+}
+
+.texto-total {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #c74300;
+}
+
+/* Mensajes de error */
+.label-error {
+    -fx-text-fill: #fa2b00;
+    -fx-font-weight: bold;
+}
